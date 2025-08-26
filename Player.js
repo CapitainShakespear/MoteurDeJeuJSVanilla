@@ -6,7 +6,7 @@ function Player()
 	this.LastState = State.StateIdle_Right;
 	this.CurrentState = State.StateIdle_Right;
 
-	this.Speed = 200;
+	this.Speed = 200; //horizontal pixels per second
 	this.Box.Pos.X = 450;
 	this.Box.Pos.Y = 750;
 	this.LastPos = new Pos(this.Box.Pos.X,this.Box.Pos.Y )
@@ -22,7 +22,7 @@ function Player()
 	this.GroundLanded = true;
 	this.PassingTroughtHybrid = false;
 	this.hauteur=20;
-	this.hauteurMax =3.5;
+	this.hauteurMax =4;
 	this.Angle = 0.2;
 	this.isJumping = false;
 	/*this.JumpMax = ;*/
@@ -72,7 +72,7 @@ Player.prototype.update = function( DeltaTime )
 
 
 		this.isJumping = true;
-		this.AcceJump += .09;
+		this.AcceJump += DeltaTime;
 		
 		//this.AcceJump =150;
 		//this.SpeedJump += this.AcceJump * DeltaTime * 100 +100;
